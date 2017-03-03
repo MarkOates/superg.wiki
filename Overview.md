@@ -32,12 +32,12 @@ url:
 
 zip_file:
   base_type: string
-  string_validations: only_printable_characters, asdf_asdf_asdf, asdf_asdf_asdf
+  string_validations: only_printable_characters, starts_with_non_whitespace, ends_with_non_whitespace
   uploader: ZipFileUploader
 
 slug:
   base_type: string
-  string_validations: only_printable_characters, asdf_asdf_asdf, asdf_asdf_asdf
+  string_validations: only_printable_characters, starts_with_non_whitespace, ends_with_non_whitespace
   auto_generated: true
   unique: true  
 ```
@@ -94,28 +94,32 @@ end
 - ensure association validator helper func is present
 - ensure validators/string_format_validator.rb is present (should be in gem, actually)
 
+### Some Psudocode for the process:
+
+```
 for each model:
 {
-  - Create db migration for Xxxx (do not include associations)
-  - Migrate and save udpated schema
-  - add empty model Xxxx file in app/models/xxxx.rb (with no associations)
-  - ensure presence of test/models/Xxxx_test.rb (if needed)
-  - add validations on model, and tests (not on associations, tho)
+  # Create db migration for Xxxx (do not include associations)
+  # Migrate and save udpated schema
+  # add empty model Xxxx file in app/models/xxxx.rb (with no associations)
+  # ensure presence of test/models/Xxxx_test.rb (if needed)
+  # add validations on model, and tests (not on associations, tho)
 }
 
 for each shared has_and_belongs_to_many association:
 {
-  - Create join table db migration (if necessary)
-  - run db migration
-  - ensure presence of test/models/xxxx_test.rb (if needed)
-  - add relation to both models, add test validation to both models
+  # Create join table db migration (if necessary)
+  # run db migration
+  # ensure presence of test/models/xxxx_test.rb (if needed)
+  # add relation to both models, add test validation to both models
 }
 
 for each association:
 {
-  - Create db migration (if necessary)
-  - Migrate and save udpated schema  (if necessary)
-  - add association to model app/models/Xxxx.rb (with no associations)
-  - ensure presence of test/models/Xxxx_test.rb (if needed)
-  - add association validations on model, and tests
+  # Create db migration (if necessary)
+  # Migrate and save udpated schema  (if necessary)
+  # add association to model app/models/Xxxx.rb (with no associations)
+  # ensure presence of test/models/Xxxx_test.rb (if needed)
+  # add association validations on model, and tests
 }
+```
